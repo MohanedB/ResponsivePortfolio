@@ -1,3 +1,4 @@
+import { nightWatchCaseStudy } from './nightWatchCaseStudy';
 import { strawV05CaseStudy } from './strawV05CaseStudy';
 import { boustreamingCaseStudy } from './boustreamingCaseStudy';
 import { grouillereCaseStudy } from './grouillereCaseStudy';
@@ -8,6 +9,7 @@ import archiverifWorkflow from '../Image/case-studies/archiverif-document-workfl
 // Content verified against source snapshots and the developer's stated role.
 // Research and media provenance: docs/project-case-studies.md.
 export const caseStudies = {
+  'night-watch': nightWatchCaseStudy,
   'dice-tact': {
     role: {
       en: 'Planned focus · 3C programming (character, camera, controls)',

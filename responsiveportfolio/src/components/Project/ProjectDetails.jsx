@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FiArrowLeft, FiArrowRight, FiExternalLink, FiGithub } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiExternalLink, FiGithub, FiPlay } from 'react-icons/fi';
 import { projects } from '../../data/const';
 import { caseStudies } from '../../data/caseStudies';
 import ProjectGallery from './ProjectGallery';
@@ -76,6 +76,11 @@ const Actions = styled.div`
     text-decoration: none;
   }
   a:hover { background: #854ce633; }
+  a[data-watch] {
+    background: #6732b8;
+    color: #fff;
+    &:hover { background: #7540c9; }
+  }
 `;
 const Contents = styled.nav`
   display: flex;
@@ -185,6 +190,9 @@ export default function ProjectDetails() {
   const media = study?.media?.length ? study.media : project.image ? [{ kind: 'image', src: project.image, alt: title, caption: title }] : [];
   const code = study?.code?.length ? study.code : project.proudCode ? [{ title: text.archive, description: project.proudCodeDescKey ? t(project.proudCodeDescKey) : text.archiveDesc, language: project.proudCodeLang || 'Code', code: project.proudCode }] : [];
   const website = project.slug === 'archiverif' ? `${project.website}/${language}` : project.website;
+  const videoFirst = media[0]?.kind === 'video';
+  const mediaLink = media.length > 0 && <Link to="#media" state={location.state}>{text.media}</Link>;
+  const gallery = media.length > 0 && <Section id="media"><h2>{text.media}</h2><ProjectGallery items={media} language={language} /></Section>;
 
   return (
     <Page>
@@ -195,9 +203,10 @@ export default function ProjectDetails() {
           <h1 tabIndex={-1}>{title}</h1>
           <Intro>{localized(study?.intro) || description}</Intro>
           <Actions>
+            {videoFirst && <Link to="#media" state={location.state} data-watch><FiPlay aria-hidden="true" />{language === 'fr' ? 'Voir le jeu en action' : 'Watch gameplay'}</Link>}
             {project.playableUrl && <a href={project.playableUrl} target="_blank" rel="noopener noreferrer"><FiExternalLink />{text.play}</a>}
             {website && <a href={website} target="_blank" rel="noopener noreferrer"><FiExternalLink />{t(project.websiteLabelKey || 'VisitWebsite')}</a>}
-            {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><FiGithub />GitHub</a>}
+            {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><FiGithub />{localized(study?.githubLabel) || 'GitHub'}</a>}
           </Actions>
           {(study?.availability || project.availabilityKey) && <Note>{localized(study?.availability) || t(project.availabilityKey)}</Note>}
         </div>
@@ -211,12 +220,14 @@ export default function ProjectDetails() {
         </Facts>
       </Hero>
       <Contents aria-label={text.contents}>
+        {videoFirst && mediaLink}
         <Link to="#contribution" state={location.state}>{text.overview}</Link>
         {!!study?.systems?.length && <Link to="#systems" state={location.state}>{systemsLabel}</Link>}
-        {!!media.length && <Link to="#media" state={location.state}>{text.media}</Link>}
+        {!videoFirst && mediaLink}
         {!!code.length && <Link to="#code" state={location.state}>{text.code}</Link>}
         {study?.outcome && <Link to="#outcome" state={location.state}>{text.outcome}</Link>}
       </Contents>
+      {videoFirst && gallery}
       <Section id="contribution"><h2>{text.overview}</h2><p>{project.whatIDidKey ? t(project.whatIDidKey) : description}</p></Section>
       {!!study?.systems?.length && <Section id="systems">
         <h2>{systemsLabel}</h2>
@@ -229,7 +240,7 @@ export default function ProjectDetails() {
         </System>)}</Systems>
         {study.flow && <Flow><figcaption>{localized(study.flow.title)}</figcaption><ol>{study.flow.steps.map((step, index) => <li key={index}><span>{localized(step)}</span>{index < study.flow.steps.length - 1 && <FiArrowRight aria-hidden="true" />}</li>)}</ol></Flow>}
       </Section>}
-      {!!media.length && <Section id="media"><h2>{text.media}</h2><ProjectGallery items={media} language={language} /></Section>}
+      {!videoFirst && gallery}
       {!!code.length && <Section id="code"><h2>{text.code}</h2><CodeHighlights items={code} language={language} /></Section>}
       {study?.outcome && <Section id="outcome"><h2>{text.outcome}</h2><p>{localized(study.outcome)}</p></Section>}
       <End><Back to={returnTo}><FiArrowLeft aria-hidden="true" />{text.back}</Back></End>

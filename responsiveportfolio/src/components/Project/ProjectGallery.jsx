@@ -168,7 +168,14 @@ function GalleryItem({ item, language, text, onEnlarge }) {
         </MediaButton>)}
       {item.kind === 'video' && (failed
         ? <Fallback role="status">{text.videoUnavailable}: {alt}</Fallback>
-        : <video src={item.src} poster={item.poster} controls preload="none" playsInline aria-label={alt} onError={() => setFailed(true)}>{text.unsupported}</video>)}
+        : <video src={item.src} poster={item.poster} controls preload="none" playsInline aria-label={alt} onError={event => {
+          if (event.target === event.currentTarget) setFailed(true);
+        }}>
+          {item.captions?.map(track => (
+            <track key={track.lang} kind="captions" src={track.src} srcLang={track.lang} label={track.label} />
+          ))}
+          {text.unsupported}
+        </video>)}
       {item.kind === 'embed' && (playing
         ? <iframe src={item.src} title={alt} allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
         : <MediaButton type="button" aria-label={`${text.play}: ${alt}`} onClick={() => setPlaying(true)}>
@@ -189,8 +196,13 @@ export default function ProjectGallery({ items = [], language = 'en' }) {
   const media = items.filter(item => item.src && ['image', 'video', 'embed'].includes(item.kind));
   if (!media.length) return null;
   const close = () => setSelected(null);
+  const pauseOtherVideos = event => {
+    event.currentTarget.querySelectorAll('video').forEach(player => {
+      if (player !== event.target && !player.paused) player.pause();
+    });
+  };
   return <>
-    <Grid>
+    <Grid onPlayCapture={pauseOtherVideos}>
       {media.map((item, index) => <GalleryItem key={`${item.kind}-${item.src}-${index}`} item={item} language={locale} text={text} onEnlarge={next => { setEnlargedFailed(false); setSelected(next); }} />)}
     </Grid>
     <Overlay open={Boolean(selected)} onClose={close}>

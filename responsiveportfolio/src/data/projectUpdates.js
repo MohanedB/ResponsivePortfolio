@@ -1,4 +1,5 @@
 import archiverifCover from '../Image/ArchiVerif.svg';
+import nightWatchCover from '../Image/case-studies/night-watch/le-phare.jpg';
 import boustreamingCover from '../Image/case-studies/boustreaming-banner.png';
 import { diceTactArtwork, grouillereArtwork, strawArtwork } from './projectArtwork';
 
@@ -6,6 +7,26 @@ import { diceTactArtwork, grouillereArtwork, strawArtwork } from './projectArtwo
 // Calendar years come from owner confirmation and source history; exact dates remain unspecified.
 // Private repository and build URLs are omitted.
 export const recentProjects = [
+  {
+    id: 17,
+    slug: 'night-watch',
+    featuredOrder: 0,
+    featuredWide: true,
+    featuredSummaryKey: 'nightWatchFeaturedSummary',
+    engines: ['unreal'],
+    years: ['2026'],
+    languages: ['cpp', 'blueprints'],
+    titleKey: 'nightWatchTitle',
+    descriptionKey: 'nightWatchDescription',
+    whatIDidKey: 'nightWatchContribution',
+    statusKey: 'nightWatchStatus',
+    image: nightWatchCover,
+    mainCategory: 'Independent',
+    portfolioMode: 'gamedev',
+    tags: ['Unreal Engine 5.7', 'C++', 'Blueprints', 'LAN'],
+    github: 'https://github.com/MohanedB/Night-Watch',
+    searchTerms: ['BDMS', 'FPS', 'PvPvE', 'co-op', 'coop', 'Montréal', 'The Gilded Hour', 'Blackwater Quay', 'survival', 'survie'],
+  },
   {
     id: 16,
     slug: 'dice-tact',
@@ -127,6 +148,11 @@ export const recentProjects = [
 
 export const projectTranslations = {
   en: {
+    nightWatchTitle: 'Night Watch',
+    nightWatchStatus: 'Playable prototype',
+    nightWatchDescription: 'A first-person survival game set in 1941 Montréal. Hold out against endless waves in Zombies or race to an exit with your loot in Extraction.',
+    nightWatchFeaturedSummary: 'As Game Programmer, I turned a multiplayer prototype into two survival modes. Watch five waves of Zombies in Montréal’s clock district, then a timed Extraction raid at the docks.',
+    nightWatchContribution: 'I expanded a multiplayer course project into two modes. For Zombies, I wanted ammunition to matter from the first wave. After playtesting, I chose a pistol with two spare magazines and a smaller district that opens as you spend points. In Extraction, rival players can take your loot right up to the last five seconds you spend holding the exit.',
     SelectedWork: 'Selected work',
     SelectedWorkDesc: 'Games and software spanning my completed work and current projects.',
     ProjectCatalogDesc: 'Explore all {{count}} projects, including the selection above. Filter by discipline, technology or year.',
@@ -170,6 +196,11 @@ export const projectTranslations = {
     education0: 'Completed the Computer Science Technology program at Champlain College, with coursework in Java, Linux, iOS development and databases.',
   },
   fr: {
+    nightWatchTitle: 'Night Watch',
+    nightWatchStatus: 'Prototype jouable',
+    nightWatchDescription: 'Un jeu de survie à la première personne à Montréal en 1941. Affrontez des vagues sans fin dans Zombies ou sauvez votre butin avant la fin du temps imparti dans Extraction.',
+    nightWatchFeaturedSummary: 'Comme programmeur de jeux vidéo, j’ai créé deux modes de survie à partir d’un prototype multijoueur. Suivez cinq vagues de Zombies à Montréal, puis un raid chronométré sur les quais.',
+    nightWatchContribution: 'J’ai repris un prototype multijoueur réalisé à l’université pour en tirer deux modes. Dans Zombies, je voulais que chaque balle compte dès la première vague. Après plusieurs essais, j’ai choisi un pistolet, deux chargeurs de réserve et un quartier compact qui s’ouvre à mesure qu’on dépense ses points. Dans Extraction, un rival peut encore voler le butin pendant les cinq secondes où il faut tenir la sortie.',
     SelectedWork: 'Projets à la une',
     SelectedWorkDesc: 'Une sélection de jeux et de logiciels, entre réalisations terminées et projets en cours.',
     ProjectCatalogDesc: 'Explorez les {{count}} projets, y compris la sélection ci-dessus. Filtrez par domaine, technologie ou année.',

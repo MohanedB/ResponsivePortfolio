@@ -1,17 +1,18 @@
 # Project case-study pages
 
-Implementation and content provenance, updated October 10, 2026. Earlier verification is recorded separately below.
+Implementation and content provenance, updated December 17, 2026. Earlier verification is recorded separately below.
 
 ## Implemented behavior
 
-The home page introduces **Selected work / Projets à la une** above the complete project collection. Straw and Feathers, Grouillère, ARCHIVERIF and Dice Tact appear in that order with contribution summaries, using `featuredOrder` and `featuredSummaryKey` on their records. Featured cards keep their normal routes, dates, technology tags, images and interaction behavior; their descriptions are shown in full. The **All projects** collection renders all 16 records and owns the existing search, filters and result count. The selected section stays visible independently of those filters. Section headings and card headings retain a logical hierarchy, and repeated project presentations do not create duplicate IDs.
+**Selected work / Projets à la une** leads with a wide Night Watch card followed by Straw and Feathers, Grouillère, ARCHIVERIF and Dice Tact. `featuredOrder` determines the order and `featuredSummaryKey` supplies the full contribution summary. `featuredWide` applies only to the lead card in this section. **All projects** displays all 17 records with independent search, filters and result count. Repeated project cards share routes and keep unique IDs.
 
-Each compact project card is a single React Router link containing a thumbnail, title, short summary, technology tags and a plain **More information / En savoir plus** text label. Clicking anywhere on the card or activating its link by keyboard opens the larger `/projects/:slug` detail page. Subtle hover and focus feedback indicates the interaction, and motion respects the visitor's reduced-motion preference. All 16 current projects have stable slugs and pages; five recent projects have expanded case studies, while Dice Tact has a concise introduction ahead of a future detailed case study. Older projects reuse their existing descriptions, contribution text, images and code where present.
+Each compact project card is a single React Router link containing a thumbnail, title, short summary, technology tags and a plain **More information / En savoir plus** text label. Clicking anywhere on the card or activating its link by keyboard opens the larger `/projects/:slug` detail page. Subtle hover and focus feedback indicates the interaction, and motion respects the visitor's reduced-motion preference. All 17 projects have stable routes. Five have technical case studies, Night Watch leads with footage and Dice Tact has a short introduction. Older projects reuse their existing descriptions, contribution text, images and code where present.
 
 Expanded pages show context, role, tools, contributions, systems, a workflow or responsibility diagram and an outcome. Gallery and code sections appear only when content exists. Section links help visitors move through long pages. External actions distinguish a product website, team write-up, public source and verified playable/download destination.
 
 | Project | Route |
 | --- | --- |
+| Night Watch | `/projects/night-watch` |
 | ARCHIVERIF | `/projects/archiverif` |
 | LetumLoop — TPS Prototype | `/projects/letumloop-tps` |
 | Straw and Feathers | `/projects/straw-and-feathers` |
@@ -36,7 +37,7 @@ Global navigation targets home sections from project pages. Navigation manages h
 
 For example, `/?type=gamedev&context=University&q=grouillere#projects` opens the university-games selection with a search for Grouillère. Adding `engine=unreal&language=cpp&year=2026` also matches its confirmed technologies and owner-confirmed calendar year. All selected filters combine. Search ignores case, surrounding whitespace and accents, and includes readable engine/language labels and documented years. Dropdown options come from project metadata; unsupported filter values behave as the default. Filter updates replace the current history entry. Reset removes `type`, `context`, `engine`, `year`, `language` and `q` and preserves unrelated query parameters.
 
-Every project has explicit `engines`, `years` and `languages` arrays. Straw and Feathers, ARCHIVERIF, Grouillère, LetumLoop — TPS Prototype, BouStreaming and Dice Tact use 2026; their cards and detail-page facts display that year. Exact months, days and release dates remain unconfirmed. All current projects have a year, so **Not specified** is absent; it appears only if a future project has an empty year array. The inspected Straw V05 snapshot establishes Unreal Engine 5.7, C++ and Blueprints. Dice Tact uses `unreal`, `cpp` and `blueprints`. See [Project discovery filters](project-filters.md) for stable IDs, all 16 metadata mappings, evidence and the separate unresolved AppDeMo/internship year discrepancy.
+Every project has explicit `engines`, `years` and `languages` arrays. Night Watch, Straw and Feathers, ARCHIVERIF, Grouillère, LetumLoop — TPS Prototype, BouStreaming and Dice Tact display 2026. Exact months, days and release dates remain unconfirmed. All current projects have a year, so **Not specified** is absent. The inspected Straw V05 snapshot establishes Unreal Engine 5.7, C++ and Blueprints. Dice Tact uses `unreal`, `cpp` and `blueprints`. See [Project discovery filters](project-filters.md) for stable IDs, all 17 metadata mappings, evidence and the separate unresolved AppDeMo/internship year discrepancy.
 
 The card link preserves the home URL in router state. **Back to projects** returns to that URL and `#projects`. A directly opened project URL has no previous grid state, so it returns to `/#projects`. Sharing a case-study URL shares the project itself, without the sender’s earlier filters.
 
@@ -45,6 +46,7 @@ The card link preserves the home URL in router state. **Back to projects** retur
 - `responsiveportfolio/src/data/projectUpdates.js`: recent project records and short English/French translations.
 - `responsiveportfolio/src/data/const.js`: the complete project list and older project slugs.
 - `responsiveportfolio/src/data/caseStudies.js`: expanded content keyed by the exact project slug.
+- `responsiveportfolio/src/data/nightWatchCaseStudy.js` supplies the Game Programmer credit, media, translated captions and public GitHub label.
 - `responsiveportfolio/src/data/strawV05CaseStudy.js`: Straw and Feathers V05 content and local-snapshot code provenance.
 - `responsiveportfolio/src/data/grouillereCaseStudy.js`: Grouillère's bilingual character-system breakdown, Fibery evidence links and confirmed contribution boundaries.
 - `responsiveportfolio/src/data/boustreamingCaseStudy.js`: BouStreaming content, private-source excerpt and original brand banner.
@@ -101,7 +103,7 @@ Store shareable local assets under `responsiveportfolio/src/Image/case-studies/`
 
 `credit` and its URL are optional. Images are lazy-loaded and can be enlarged in a labeled dialog. They are contained rather than cropped, and failed images display a readable fallback.
 
-For a local MP4/WebM, use `kind: 'video'`, `src`, optional `poster`, and the same localized alt/caption fields. Videos have native controls, `playsInline` and `preload="none"`; they do not autoplay. For a verified embeddable video URL, use `kind: 'embed'` and optional `poster`. Its iframe loads only after the visitor presses play. Ordinary page URLs are not necessarily embeddable. These formats are supported; no gameplay videos are currently supplied for the four recent games.
+A local video uses `kind: 'video'`, `src`, an optional `poster` and localized alt text and captions. Each optional `captions` entry supplies `lang`, `label` and a WebVTT `src`. Native players use `controls`, `playsInline` and `preload="none"`. Starting a clip pauses any other active video in that gallery. A missing track leaves the player usable. When the first item is a video, the gallery comes first and the header links directly to the first player. An external `embed` loads its iframe only on request.
 
 Prefer short, clear clips with accurate captions. Credit team media and distinguish teammates’ systems from Mohaned’s work. Do not manufacture gameplay imagery or use private customer data as product screenshots.
 
@@ -260,6 +262,8 @@ Dice Tact is the current university game in progress, presented as a 2026 Unreal
 Mohaned supplied the title artwork, whose title reads DiceTact. It is copied unchanged to `responsiveportfolio/src/Image/case-studies/dice-tact-cover.png`. This is project title artwork, not a gameplay screenshot or evidence that planned systems are complete. No specific artist credit, public source repository or playable destination is supplied.
 
 ## Media provenance
+
+Night Watch uses two gameplay MP4s, two posters, a cover and four gallery screenshots from the [public gallery](https://github.com/MohanedB/Night-Watch). The 1:47 reel combines staged in-engine views and recorded playtests from 1.0.47. The 30-second demonstration shows all 15 weapons in 1.0.48. Both have English and French sound captions. See [credits](https://github.com/MohanedB/Night-Watch/blob/main/CREDITS.md) for the people and third-party assets. Keep game source, raw assets and Windows releases private.
 
 Two PNGs were captured directly from the [public ARCHIVERIF English homepage](https://archiverif.ca/en) on September 5, 2026, at 1400×900. The cookie notice was dismissed using its button. No account login, company lookup or private dashboard access occurred. Captures were not cropped, edited or synthesized.
 

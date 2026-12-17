@@ -28,6 +28,29 @@ test('a broken preview is replaced by readable context and loses its unusable en
   expect(screen.queryByRole('button', { name: /Agrandir/ })).not.toBeInTheDocument();
 });
 
+test('starting another clip pauses the previous clip in the same gallery', () => {
+  const { container } = view(<ProjectGallery items={[
+    { kind: 'video', src: '/first.mp4', alt: 'First' },
+    { kind: 'video', src: '/second.mp4', alt: 'Second' },
+  ]} />);
+  const [first, second] = container.querySelectorAll('video');
+  Object.defineProperty(first, 'paused', { value: false });
+  first.pause = jest.fn();
+  fireEvent.play(second);
+  expect(first.pause).toHaveBeenCalledTimes(1);
+});
+
+test('a missing caption track keeps the video available and a failed video shows a message', () => {
+  const { container } = view(<ProjectGallery items={[{
+    kind: 'video', src: '/clip.mp4', alt: 'Short clip',
+    captions: [{ lang: 'en', label: 'English', src: '/clip.en.vtt' }],
+  }]} />);
+  fireEvent.error(container.querySelector('track'));
+  expect(screen.getByLabelText('Short clip')).toBeVisible();
+  fireEvent.error(container.querySelector('video'));
+  expect(screen.getByRole('status')).toHaveTextContent('Video unavailable: Short clip');
+});
+
 test('an embedded player only loads after a visitor asks to play it', () => {
   const { container } = view(<ProjectGallery items={[{ ...image, kind: 'embed', src: 'https://www.youtube-nocookie.com/embed/example' }]} />);
   expect(container.querySelector('iframe')).not.toBeInTheDocument();
