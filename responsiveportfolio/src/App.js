@@ -74,6 +74,12 @@ const BackToTopBtn = styled.button`
     transform: translateY(-5px) scale(1.1);
     box-shadow: 0 8px 32px rgba(133, 76, 230, 0.75);
   }
+  @media (max-width: 1280px) {
+    main:has(#media video) + & {
+      position: static;
+      margin: 0 auto 32px;
+    }
+  }
 `;
 
 function PortfolioApp() {
@@ -104,7 +110,9 @@ function PortfolioApp() {
       if (restorePosition) window.scrollTo({ top: positions.get(scrollKey), behavior: 'instant' });
       else if (target) target.scrollIntoView();
       else if (changedPage) window.scrollTo({ top: 0, behavior: 'instant' });
-      if (changedPage && location.pathname !== '/') document.querySelector('main h1')?.focus({ preventScroll: true });
+      const player = !restorePosition && target?.id === 'media' && target.querySelector('video');
+      if (player) player.focus({ preventScroll: true });
+      else if (changedPage && location.pathname !== '/') document.querySelector('main h1')?.focus({ preventScroll: true });
       else if (changedPage && (location.hash === '#projects' || (hadPreviousPage && navigationType === 'POP'))) document.getElementById('projects-title')?.focus({ preventScroll: true });
       previousPath.current = location.pathname;
       const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -161,17 +169,17 @@ function PortfolioApp() {
             <Route path="*" element={<ProjectDetails />} />
           </Routes>
         </main>
+        <BackToTopBtn
+          $show={showBack}
+          onClick={backToTop}
+          tabIndex={showBack ? 0 : -1}
+          aria-hidden={!showBack}
+          aria-label={t('BackToTop', { defaultValue: isFrench ? 'Retour en haut' : 'Back to top' })}
+        >
+          ↑
+        </BackToTopBtn>
         <Footer />
       </Body>
-      <BackToTopBtn
-        $show={showBack}
-        onClick={backToTop}
-        tabIndex={showBack ? 0 : -1}
-        aria-hidden={!showBack}
-        aria-label={t('BackToTop', { defaultValue: isFrench ? 'Retour en haut' : 'Back to top' })}
-      >
-        ↑
-      </BackToTopBtn>
     </>
   );
 }

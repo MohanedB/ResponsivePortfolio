@@ -1,6 +1,6 @@
 # Portfolio review
 
-Initially reviewed September 5, 2026; content and provenance updated October 10, 2026. Earlier verification results remain labeled as historical.
+Initially reviewed September 5, 2026. Content and provenance updated December 17, 2026. Historical verification remains below.
 
 ## Structure and usability
 
@@ -8,7 +8,7 @@ Keep one portfolio with **All projects**, **Games**, and **Software** filters. V
 
 The page opens on an introduction that names Unreal Engine/C++, character controllers, cameras and player interactions alongside full-stack web development. Mohaned confirmed that he is open to opportunities in games, software and IT; the English/French introduction says so without inventing a start date or employment type. The project link and résumé remain prominent.
 
-Projects follow the introduction. A **Selected work / Projets à la une** section features Straw and Feathers, Grouillère, ARCHIVERIF and Dice Tact in that order, with complete contribution summaries and a stronger card border. The separate **All projects** collection below contains all 16 projects, including the featured four. Its existing filters and result count apply only to that collection; the selected section remains stable while filtering.
+**Selected work / Projets à la une** features Night Watch, Straw and Feathers, Grouillère, ARCHIVERIF and Dice Tact in that order. Night Watch gets a full-width card with a side-by-side image and summary on desktop. The **All projects** collection includes all 17 projects. Filtering changes only that collection and its result count.
 
 ## Findings addressed
 
@@ -24,10 +24,11 @@ Projects follow the introduction. A **Selected work / Projets à la une** sectio
 
 ## New project content and provenance
 
-The portfolio now has 16 projects, including six 2026 entries. Straw and Feathers V05, ARCHIVERIF, Grouillère, LetumLoop — TPS Prototype and BouStreaming have expanded English/French case studies; Dice Tact has a concise introduction to the current university game in progress. Their filter metadata, cards and detail-page facts show that calendar year. Exact months, days, release dates and academic year numbers are not inferred. All current projects have a documented year, so the conditional **Not specified** year option is absent.
+The portfolio covers 17 projects, including seven from 2026. Night Watch opens with gameplay and credits. Straw and Feathers V05, ARCHIVERIF, Grouillère, LetumLoop — TPS Prototype and BouStreaming have detailed English and French case studies. Dice Tact has a shorter introduction. All records include a year, so the conditional **Not specified** option is absent.
 
 | Project | Evidence and presentation |
 | --- | --- |
+| **Night Watch** | Mohaned’s role is Game Programmer, with game design, playtesting and balancing responsibilities. The [public gallery](https://github.com/MohanedB/Night-Watch) credits third-party creators. Two locally hosted clips show both survival modes and the 15 weapons. The project source and playable Windows build remain private. |
 | **LetumLoop — TPS Prototype** | Mohaned supplied the university pitch context and first-round selection outcome, and confirmed that he built the entire prototype. The local project descriptor and C++ source establish Unreal Engine 5.7 and third-person movement, camera and rifle-combat work. The dedicated page describes jump buffering/coyote time, camera recovery, muzzle obstruction, rifle states and damage feedback. Its source snapshot includes technical work after the original pitch; the page distinguishes those stages. Two exact, owner-authorized code excerpts have plain file/revision attribution because the source repository is private. No finished deckbuilding system is claimed. |
 | **Straw and Feathers V05** | The existing page now presents an advanced Unreal Engine 5.7/C++/Blueprints prototype that the school did not select. Its local V05 source and private Fibery technical-proof reflection establish Mohaned's movement, character/camera switching, carrying/receiver and censer systems, plus animation/gameplay integration and shared technical/QA work. Teammates contributed models, animations, VFX and other gameplay systems; the earlier sole-V1-code statement is not generalized to V05. The team's visuals remain preliminary. The page attributes its controller excerpt to the V05 local snapshot and relative source path; this documentation records the source-file SHA-256 without inventing a Git revision. No public build or gameplay media is supplied. |
 | **Grouillère** | Mohaned confirmed the complete character/controller and player systems, including cheese and poison; teammates handled enemies, the ending cinematic, score and timer. Read-only Fibery research in `H26-CJV1410-Taz` now supports a detailed breakdown of walking/tornado movement, speed/terrain tuning, jumping, bounces, camera/input options, cheese, poison pickup and poison-pit recovery. The [public team write-up](https://www.therookies.co/projects/104357) provides project context and credits; its author's level/technical-design work is not attributed to Mohaned. The write-up is not a playable build, and its publication date is not the release date. The 2026 year and supplied mouse illustration are retained. No source code or verified public build is supplied. |
@@ -64,7 +65,7 @@ The expanded case study distinguishes cheese's speed boost, rat-poison pickup's 
 
 The AppDeMo project lists **March 4–May 10, 2024**, while the Montréal internship experience lists **March 4–May 10, 2025** in both languages (`education26` versus `exper3` in `I18n.js`). Confirm the correct year before changing either record.
 
-The four recent games still need authentic gameplay captures and verified public build destinations. Dice Tact's detailed contributions and technical case study remain future content. Grouillère's documented mechanics now have Fibery evidence; source files are still needed for exact algorithm explanations or code excerpts. Straw V05's engine, language and implementation evidence are available; team-media credits and actual runtime validation remain important for future captures. BouStreaming's legal-content version is planned, and any future public link must point to a verified available destination.
+Straw and Feathers, Grouillère, LetumLoop TPS and Dice Tact still need authentic gameplay captures and verified public build destinations. Dice Tact's detailed contributions and technical case study remain future content. Grouillère's documented mechanics now have Fibery evidence. Source files are still needed for exact algorithm explanations or code excerpts. Straw V05's engine, language and implementation evidence are available. Team-media credits and actual runtime validation remain important for future captures. BouStreaming's legal-content version is planned, and any future public link must point to a verified available destination.
 
 ## Historical verification: selected work and introduction update
 

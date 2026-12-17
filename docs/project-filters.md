@@ -1,6 +1,6 @@
 # Project discovery filters
 
-The **All projects** grid combines discipline, project context, game engine, calendar year, programming language and text search. A project must match every selected filter. Each dropdown selects one value; a project can belong to several values through its metadata arrays. All 16 projects remain visible when no filters are selected. The separate **Selected work** section above it always presents Straw and Feathers, Grouillère, ARCHIVERIF and Dice Tact, in that order; filters and result counts apply only to the complete collection below.
+The **All projects** grid combines discipline, project context, engine, calendar year, programming language and text search. Each dropdown selects one value. A project must match every active filter. All 17 projects are visible with no filters. **Selected work** always presents Night Watch, Straw and Feathers, Grouillère, ARCHIVERIF and Dice Tact in that order. Filters and result counts apply only to the complete collection.
 
 ## URL behavior
 
@@ -13,7 +13,7 @@ The **All projects** grid combines discipline, project context, game engine, cal
 | `language` | Language IDs present in the dataset, listed below | All languages |
 | `q` | Search text | Empty search |
 
-For example, `/?type=gamedev&engine=unity&year=2025&language=csharp#projects` selects the documented 2025 Unity/C# games. `/?year=2026#projects` selects six entries: Straw and Feathers V05, ARCHIVERIF, Grouillère, LetumLoop — TPS Prototype, BouStreaming and Dice Tact.
+`/?type=gamedev&engine=unity&year=2025&language=csharp#projects` selects the documented 2025 Unity/C# games. `/?year=2026#projects` returns seven entries including Night Watch. `/?type=gamedev&context=Independent&engine=unreal&year=2026&language=blueprints&q=bdms#projects` narrows the collection to Night Watch.
 
 Dropdown options come from the current dataset. Unsupported query values behave as the corresponding All option. Labels are translated; URL IDs remain stable across English and French. Text search ignores case, accents and surrounding whitespace and includes displayed project text, tags, aliases, human-readable engine/language labels and documented years.
 
@@ -33,7 +33,7 @@ languages: ['csharp'],
 - `years`: strings naming documented calendar years, independent of academic labels such as `YEAR1`. Use `[]` when the year is unknown. The UI's `unspecified` sentinel is not stored in project metadata. If an explicitly documented project period spans several years, list each of those years.
 - `languages`: stable IDs for demonstrated programming languages or Blueprint visual scripting: `cpp`, `csharp`, `javascript`, `typescript`, `python`, `java`, `swift`, `blueprints`. Use `[]` when unconfirmed. Tools, databases and frameworks are still available as tags but are not classified as languages.
 
-An empty engine or language array matches the corresponding All option, but no specific engine/language selection. If a future project has an empty year array, the localized **Not specified** option appears and selects it. All 16 current projects have a year, so that option is absent and `year=unspecified` behaves as an unsupported value. Do not derive missing metadata from repository names, commit dates, page publication dates, school years, status labels or the technologies listed in the general skills section.
+An empty engine or language array matches the corresponding All option, but no specific engine/language selection. If a future project has an empty year array, the localized **Not specified** option appears and selects it. All 17 current projects have a year, so that option is absent and `year=unspecified` behaves as an unsupported value. Do not derive missing metadata from repository names, commit dates, page publication dates, school years, status labels or the technologies listed in the general skills section.
 
 ## Current mapping and evidence
 
@@ -41,6 +41,7 @@ Older project years mirror their existing English/French project-date text in `s
 
 | Project | Engines | Calendar years | Languages | Evidence |
 | --- | --- | --- | --- | --- |
+| Night Watch | `unreal` | `2026` | `cpp`, `blueprints` | Independent extension of a multiplayer course project. The project descriptor, game module and Blueprint packages establish the stack. [Footage and credits](https://github.com/MohanedB/Night-Watch). |
 | Straw and Feathers V05 | `unreal` | `2026` | `cpp`, `blueprints` | Owner-confirmed year; the inspected local V05 snapshot establishes Unreal Engine 5.7, C++ and Blueprints. The existing slug is retained. |
 | ARCHIVERIF | — | `2026` | `typescript`, `python` | Year confirmed by Mohaned; inspected frontend/backend source documented in the case-study provenance. |
 | Grouillère | `unreal` | `2026` | `cpp`, `blueprints` | Year confirmed by Mohaned; existing project tags and verified team write-up establish technologies. |
@@ -60,6 +61,6 @@ Older project years mirror their existing English/French project-date text in `s
 
 AppDeMo's displayed project date is March 4–May 10, **2024**, while the Montréal internship experience uses March 4–May 10, **2025** (`education26` versus `exper3`). Its filter metadata deliberately follows the existing project display. Neither date is corrected by this change; the owner must confirm the right year before reconciling them.
 
-The six recent projects use `years: ['2026']`. Their cards and detail-page facts display 2026; exact months, days and release dates are not inferred. Grouillère's teammate-article publication date and repository Git history are not used to assign its year. Straw's earlier engine/language uncertainty has been resolved through the inspected V05 descriptor and C++/Blueprint source. V05 remains the same project entry, so replacing its V1 description does not add another card. BouStreaming has no game-engine metadata. Dice Tact adds the sixteenth project with a concise introduction; its detailed case study remains a future addition.
+The seven recent projects use `years: ['2026']`. Their cards and detail pages display 2026 without inferring exact dates. Grouillère’s article publication date and Git history do not determine its year. The inspected V05 descriptor and source establish Straw’s engine and languages. V05 replaces V1 in the same project entry. BouStreaming has no game-engine metadata. Dice Tact has a short introduction.
 
 See [Project case-study pages](project-case-studies.md) for the recent projects' source and media provenance. Gameplay captures, playable builds and additional source-backed content remain separate follow-ups.

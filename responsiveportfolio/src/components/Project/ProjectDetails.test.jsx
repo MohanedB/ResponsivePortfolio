@@ -63,6 +63,38 @@ test('localizes the case study and public product destination', async () => {
   expect(screen.getAllByRole('button', { name: /Agrandir l’image/ })).toHaveLength(2);
 });
 
+test('shows the Night Watch gallery and public credits without exposing a build or code', async () => {
+  const { container } = renderPage('/projects/night-watch');
+  expect(screen.getByRole('heading', { level: 1, name: 'Night Watch' })).toBeVisible();
+  expect(screen.getByText(/^Game Programmer · Game design/)).toBeVisible();
+  const github = screen.getByRole('link', { name: 'GitHub · Gallery and credits' });
+  expect(screen.getByRole('link', { name: 'Watch gameplay' })).toHaveAttribute('href', '/projects/night-watch#media');
+  expect(github).toHaveAttribute('href', 'https://github.com/MohanedB/Night-Watch');
+  expect(screen.queryByRole('link', { name: /Play \/ download/ })).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Inside the code' })).not.toBeInTheDocument();
+  const media = container.querySelector('#media');
+  expect(media.compareDocumentPosition(container.querySelector('#contribution')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const players = media.querySelectorAll('video');
+  expect(players).toHaveLength(2);
+  ['gameplay', 'arsenal'].forEach((name, i) => {
+    expect(players[i]).toHaveAttribute('src', `/media/night-watch/night-watch-${name}.mp4`);
+    expect(players[i]).toHaveAttribute('poster');
+    expect(players[i]).toHaveAttribute('preload', 'none');
+    expect(players[i]).toHaveAttribute('controls');
+    expect(players[i].querySelector('track[srclang="fr"]')).toHaveAttribute('src', `/media/night-watch/${name}.fr.vtt`);
+    expect(players[i].querySelector('track[srclang="en"]')).toHaveAttribute('src', `/media/night-watch/${name}.en.vtt`);
+    expect(players[i]).not.toHaveAttribute('autoplay');
+  });
+  expect(within(media).getAllByRole('button', { name: /Enlarge image/ })).toHaveLength(4);
+  await act(async () => { await i18n.changeLanguage('fr'); });
+  expect(screen.getByRole('link', { name: 'GitHub · Galerie et crédits' })).toHaveAttribute('href', github.href);
+  expect(screen.getByRole('link', { name: 'Voir le jeu en action' })).toHaveAttribute('href', '/projects/night-watch#media');
+  expect(screen.getByLabelText('Visée et tir avec les 15 armes de Night Watch')).toBeVisible();
+  expect(screen.getByText(/^Programmeur de jeux vidéo · Conception/)).toBeVisible();
+  expect(within(media).getAllByRole('button', { name: /Agrandir l’image/ })).toHaveLength(4);
+  expect(screen.getByText(/Le code source et la version Windows restent privés/)).toBeVisible();
+});
+
 test('handles an unknown project address with a useful return link', () => {
   renderPage('/projects/no-such-project');
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Project not found');

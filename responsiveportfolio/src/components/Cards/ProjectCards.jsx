@@ -1,5 +1,5 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import ProjectMedia from '../Project/ProjectMedia';
 import { Link, useLocation } from 'react-router-dom';
@@ -28,6 +28,18 @@ const Card = styled(Link)`
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  ${({ $wide }) => $wide && css`
+    grid-column: 1 / -1;
+    > img { height: auto; aspect-ratio: 16 / 9; }
+    @media (min-width: 760px) {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      > img { height: 100%; }
+      > div { padding: clamp(22px, 3vw, 40px); justify-content: center; gap: 14px; }
+      h4 { font-size: clamp(26px, 3vw, 34px); }
+      ${Hint} { margin-top: 0; }
+    }
+  `}
   cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   &:focus-visible {
@@ -86,7 +98,7 @@ export default function ProjectCards({ project, featured = false, headingAs = 'h
   const date = project.dateKey ? t(project.dateKey) : project.years?.join(', ');
   const context = [t(project.mainCategory), date, project.statusKey ? t(project.statusKey) : ''].filter(Boolean).join(' · ');
   return (
-    <Card $featured={featured} to={`/projects/${project.slug}`} state={{ from: `/${location.search}#projects` }} aria-label={t('OpenProject', { title: t(project.titleKey) })}>
+    <Card $featured={featured} $wide={featured && project.featuredWide} to={`/projects/${project.slug}`} state={{ from: `/${location.search}#projects` }} aria-label={t('OpenProject', { title: t(project.titleKey) })}>
       <ProjectMedia project={project} />
       <Details>
         <Category>{context}</Category>
